@@ -1,0 +1,136 @@
+.spacer {
+  flex: 1 1 auto;
+}
+
+.logo {
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  
+  mat-icon {
+    font-size: 24px;
+    height: 24px;
+    width: 24px;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    
+    mat-icon {
+      font-size: 18px;
+      height: 18px;
+      width: 18px;
+    }
+
+    &.active {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+.auth-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .login-btn, .logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    mat-icon {
+      font-size: 18px;
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  .register-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+
+    mat-icon {
+      font-size: 18px;
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+
+    mat-icon {
+      font-size: 20px;
+      height: 20px;
+      width: 20px;
+    }
+
+    .welcome-text {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .logout-btn {
+      margin-left: 8px;
+      
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .nav-links button,
+  .auth-section button {
+    span {
+      display: none; // Hide text, show only icons on mobile
+    }
+  }
+
+  .user-info .welcome-text {
+    display: none;
+  }
+
+  .logo {
+    font-size: 16px;
+    
+    span {
+      display: none; // Hide "ShopForHome" text on very small screens
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    gap: 4px;
+  }
+  
+  .auth-section {
+    gap: 4px;
+  }
+}

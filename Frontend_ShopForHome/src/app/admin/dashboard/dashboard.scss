@@ -1,0 +1,10 @@
+.login-container, .register-container {
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+    
+    mat-card {
+      min-width: 400px;
+    }
+  }
+  

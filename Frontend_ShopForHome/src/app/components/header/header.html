@@ -1,0 +1,59 @@
+<mat-toolbar color="primary" *ngIf="showHeader">
+  <mat-toolbar-row>
+    <span routerLink="/" class="logo" style="cursor:pointer;">
+      <mat-icon>shopping_cart</mat-icon>
+      ShopForHome
+    </span>
+    <span class="spacer"></span>
+
+    <div class="nav-links">
+      <button mat-button routerLink="/" routerLinkActive="active">
+        <mat-icon>home</mat-icon>
+        Home
+      </button>
+
+      <button mat-button routerLink="/cart" routerLinkActive="active">
+        <mat-icon>shopping_cart</mat-icon>
+        Cart
+      </button>
+
+      <!-- <a routerLink="/my-coupons" *ngIf="authService.isLoggedIn()">My Coupons</a> -->
+
+      <button mat-button routerLink="/wishlist" routerLinkActive="active"
+              [matBadge]="(wishlistCount$ | async) || 0"
+              matBadgeColor="accent"
+              matBadgeOverlap="false">
+        <mat-icon>favorite</mat-icon>
+        Wishlist
+      </button>
+    </div>
+
+    <div class="auth-section">
+      <ng-container *ngIf="!authService.isLoggedIn(); else loggedInTpl">
+        <button mat-button routerLink="/login" class="login-btn">
+          <mat-icon>login</mat-icon>
+          Login
+        </button>
+
+        <button mat-raised-button color="accent" routerLink="/admin/login">Admin</button>
+
+        <button mat-raised-button routerLink="/register" color="accent" class="register-btn">
+          <mat-icon>person_add</mat-icon>
+          Register
+        </button>
+      </ng-container>
+
+      <ng-template #loggedInTpl>
+        <div class="user-info">
+          <mat-icon>person</mat-icon>
+          <span class="welcome-text">Welcome, {{ userName }}!</span>
+          <button mat-button (click)="logout()" class="logout-btn">
+            <mat-icon>logout</mat-icon>
+            Logout
+          </button>
+        </div>
+      </ng-template>
+    </div>
+
+  </mat-toolbar-row>
+</mat-toolbar>

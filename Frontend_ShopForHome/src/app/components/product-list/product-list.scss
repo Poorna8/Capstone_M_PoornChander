@@ -1,0 +1,17 @@
+/* filters row */
+.filters-row {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+
+  .filter-item { min-width: 140px; }
+
+  .filter-actions { display:flex; gap:8px; align-items:center; }
+}
+
+/* make small mat-form-field */
+mat-form-field.small {
+  width: 160px;
+}

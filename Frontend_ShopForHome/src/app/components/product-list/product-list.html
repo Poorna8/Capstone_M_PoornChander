@@ -1,0 +1,90 @@
+<div class="catalog-container">
+  <aside class="categories">
+    <h3>Categories</h3>
+
+    <div *ngIf="loadingCategories" class="cat-loading">
+      <mat-icon>hourglass_empty</mat-icon>
+      <span class="loading-text">Loading...</span>
+    </div>
+
+    <div class="cat-list" *ngIf="!loadingCategories">
+      <button mat-button
+              class="cat-btn"
+              [class.active]="selectedCategoryId === null"
+              (click)="onSelectCategory(null)">
+        <mat-icon>apps</mat-icon>
+        All
+      </button>
+
+      <button mat-button
+              *ngFor="let c of categories"
+              class="cat-btn"
+              [class.active]="selectedCategoryId === c.categoryId"
+              (click)="onSelectCategory(c.categoryId)">
+        <mat-icon>chevron_right</mat-icon>
+        {{ getCategoryName(c) }}
+      </button>
+    </div>
+  </aside>
+
+  <section class="products">
+    <!-- Filters row -->
+    <div class="filters-row">
+      <div class="filter-item">
+        <mat-form-field appearance="outline" class="small">
+          <mat-label>Search</mat-label>
+          <input matInput type="text" [(ngModel)]="searchTerm" placeholder="Search products...">
+        </mat-form-field>
+      </div>
+
+      <div class="filter-item">
+        <mat-form-field appearance="outline" class="small">
+          <mat-label>Min Price</mat-label>
+          <input matInput type="number" [(ngModel)]="minPrice" placeholder="0">
+        </mat-form-field>
+      </div>
+
+      <div class="filter-item">
+        <mat-form-field appearance="outline" class="small">
+          <mat-label>Max Price</mat-label>
+          <input matInput type="number" [(ngModel)]="maxPrice" placeholder="1000">
+        </mat-form-field>
+      </div>
+
+      <div class="filter-item">
+        <mat-form-field appearance="outline" class="small">
+          <mat-label>Min Rating</mat-label>
+          <mat-select [(ngModel)]="minRating">
+            <mat-option [value]="null">Any</mat-option>
+            <mat-option *ngFor="let r of [5,4,3,2,1]" [value]="r">{{ r }}+</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="filter-actions">
+        <button mat-stroked-button color="primary" (click)="applyFilters()">Apply</button>
+        <button mat-button (click)="clearFilters()">Clear</button>
+      </div>
+    </div>
+
+    <div class="products-header">
+      <h2>{{ selectedCategoryName }}</h2>
+      <div *ngIf="loadingProducts" class="loading-inline">
+        <mat-icon>hourglass_top</mat-icon>
+        <span class="loading-text">Loading...</span>
+      </div>
+    </div>
+
+    <div *ngIf="!loadingProducts && products.length === 0" class="no-products">
+      <p>No products found for this category / filters.</p>
+    </div>
+
+    <div class="grid" *ngIf="!loadingProducts && products.length > 0">
+      <app-product-card
+        *ngFor="let p of products"
+        [product]="p"
+        (addToCart)="null">
+      </app-product-card>
+    </div>
+  </section>
+</div>

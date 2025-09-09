@@ -1,0 +1,36 @@
+<div class="wishlist-container">
+  <h2>Your Wishlist</h2>
+
+  <div *ngIf="loading" class="loading">
+    <mat-icon>hourglass_top</mat-icon>
+    <span>Loading...</span>
+  </div>
+
+  <div *ngIf="!loading && wishlist.length === 0" class="empty">
+    <mat-icon>favorite_border</mat-icon>
+    <p>Your wishlist is empty</p>
+  </div>
+
+  <div class="grid" *ngIf="!loading && wishlist.length > 0">
+    <mat-card *ngFor="let item of wishlist" class="wishlist-card">
+      <img mat-card-image [src]="'assets/images/'+(item.imageUrl || 'no-image.png')" [alt]="item.productName">
+
+      <mat-card-content>
+        <h3>{{ item.productName }}</h3>
+        <p>{{ item.categoryName }}</p>
+        <p class="price">{{ item.price | currency }}</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-button color="primary" (click)="moveToCart(item.productId, item.wishlistId)">
+          <mat-icon>shopping_cart</mat-icon>
+          Move to Cart
+        </button>
+        <button mat-button color="warn" (click)="remove(item.wishlistId)">
+          <mat-icon>delete</mat-icon>
+          Remove
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

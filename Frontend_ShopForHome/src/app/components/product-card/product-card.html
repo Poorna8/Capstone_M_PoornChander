@@ -1,0 +1,40 @@
+<mat-card class="product-card">
+  <mat-card-header>
+    <mat-card-title>{{ product.productName }}</mat-card-title>
+    <mat-card-subtitle>{{ product.categoryName }}</mat-card-subtitle>
+  </mat-card-header>
+
+  <img mat-card-image
+       [src]="product.imageUrl || 'assets/images/no-image.png'"
+       [alt]="product.productName"
+       class="product-image"
+       (error)="onImgError($event)">
+
+  <mat-card-content>
+    <p>{{ product.description }}</p>
+    <div class="price">
+      <h3>{{ product.price | currency }}</h3>
+      <small *ngIf="product.stock > 0">Stock: {{ product.stock }}</small>
+      <small *ngIf="product.stock === 0" class="out-of-stock">Out of Stock</small>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-raised-button
+            color="primary"
+            (click)="onAddToCart()"
+            [disabled]="product.stock === 0">
+      <mat-icon>shopping_cart</mat-icon>
+      Add to Cart
+    </button>
+
+    <button mat-icon-button
+            (click)="toggleWishlist()"
+            [disabled]="wishlistLoading"
+            aria-label="Toggle wishlist">
+      <mat-icon [color]="inWishlist ? 'warn' : ''">
+        {{ inWishlist ? 'favorite' : 'favorite_border' }}
+      </mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>
